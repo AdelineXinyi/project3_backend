@@ -1,0 +1,17 @@
+ABSTRACT
+This study investigates the influence of team size on disruptive innovation, utilizing a dataset of 7,211,458 papers published between 1954 and 2014. The analysis reveals a negative correlation (Pearson correlation coefficient of -0.06120) between larger team sizes and levels of disruption. Solo authorship exhibited the highest mean disruption, while larger teams showed lower disruption scores, despite achieving higher citation counts. A temporal decline in disruption levels across all team sizes was also observed, suggesting an evolving landscape of scientific discovery.
+
+INTRODUCTION
+Disruptive innovation plays a crucial role in advancing scientific knowledge and technology. Previous literature has suggested a positive correlation between team size and innovation output; however, the relationship between team size and the level of disruptive innovation remains underexplored. This study aims to illuminate this relationship by analyzing a comprehensive dataset of academic papers, focusing on the correlation between team size, disruption metrics, and citation counts.
+
+DATA_METHODS
+The dataset comprises 7,211,458 academic papers published from 1954 to 2014. The analysis employed Pearson correlation coefficients to assess the relationship between team size and disruptive innovation, measured by disruption scores and citation counts. Disruption scores were calculated based on the impact of the work, while citation counts were used as a proxy for overall academic recognition. Temporal patterns were also examined, comparing disruption levels across decades.
+
+RESULTS
+The analysis revealed a Pearson correlation coefficient of -0.06120, indicating a negative correlation between team size and mean disruption levels. Solo authorship (team size of 1) had the highest mean disruption score of 0.01902, whereas teams of size 10 had a mean disruption score of 0.00047. Citation counts increased with team size, with solo authors averaging 29.80 citations and teams of size 10 averaging 64.84 citations. However, the disruption metrics did not align with citation counts, as teams of size 5 had a mean disruption of only 0.00427 despite a mean citation count of 40.93. Additionally, a decline in disruption was observed from the 1950s to the 2010s across all team sizes.
+
+DISCUSSION
+The findings indicate that smaller teams may foster a more conducive environment for disruptive innovation, potentially due to reduced coordination and communication challenges. The increased citation counts associated with larger teams do not correspond to higher levels of disruption, suggesting that citation metrics may not be an adequate measure of innovation impact. The decline in disruption levels over the decades highlights a concerning trend in scientific research, warranting further investigation into the factors contributing to this shift.
+
+CONCLUSION
+This study concludes that larger team sizes are negatively correlated with disruptive innovation, challenging the notion that increased collaboration inherently leads to more impactful scientific breakthroughs. The observed decline in disruption across all team sizes over time suggests an evolving research landscape that may require new strategies to foster disruptive innovation.
