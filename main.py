@@ -1,9 +1,5 @@
 """
-main.py
--------
 Runs the full Project 3 AI-agent scientific discovery system.
-
-Usage:
 
 1. Interactive input:
     python main.py
@@ -70,9 +66,6 @@ def main():
     if not question:
         raise ValueError("Question cannot be empty.")
 
-    print("\n" + "=" * 60)
-    print("PROJECT 3: LLM + AI AGENT SCIENTIFIC DISCOVERY")
-    print("=" * 60)
     print(f"Question: {question}\n")
 
     plan = planner(question)
@@ -86,7 +79,6 @@ def main():
         print("PIPELINE COMPLETE WITHOUT OPTIMIZATION")
         print("=" * 60)
         print(f"Base DOCX: {base_outputs['docx']}")
-        print(f"Base PDF:  {base_outputs['pdf']}")
         return
 
     opt_summary = optimizer(
@@ -103,7 +95,6 @@ def main():
     print("=" * 60)
     print(f"Best reward: {opt_summary['best_reward']}")
     print(f"Final DOCX:  {opt_summary['output_files']['docx']}")
-    print(f"Final PDF:   {opt_summary['output_files']['pdf']}")
 
 
 if __name__ == "__main__":

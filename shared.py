@@ -1,7 +1,6 @@
 """
 shared.py
 ---------
-Shared utilities for Project 3:
 - data loading
 - output paths
 - OpenAI LLM helper
@@ -35,10 +34,8 @@ def load_data() -> pd.DataFrame:
     if not DATA_PATH.exists():
         raise FileNotFoundError(
             f"Missing data file: {DATA_PATH}\n"
-            "Run fetch_disruption_data.py first."
         )
 
-    print("Loading data...")
     df = pd.read_csv(DATA_PATH)
     print(f"Loaded {len(df):,} papers\n")
     return df

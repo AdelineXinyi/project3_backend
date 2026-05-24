@@ -1,7 +1,5 @@
 """
 figures_agent.py
-----------------
-AGENT 3 — Figure Generation Agent
 
 Input:
     analysis results
@@ -18,9 +16,6 @@ from shared import FINAL_DIR
 
 
 def run(results: dict) -> list:
-    print("=" * 60)
-    print("AGENT 3: Figure Generation")
-    print("=" * 60)
 
     by_size = results["by_size"]
     by_decade = results["by_decade"]

@@ -4,6 +4,7 @@ pandas
 numpy
 matplotlib
 python-docx
-docx2pdf
 duckdb
 huggingface_hub
+fastapi
+uvicorn

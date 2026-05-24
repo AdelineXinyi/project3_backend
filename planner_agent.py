@@ -1,7 +1,5 @@
 """
 planner_agent.py
-----------------
-AGENT 1 — Research Planner Agent
 
 Input:
     user research question
@@ -15,9 +13,6 @@ from shared import llm, safe_json_loads, INTERMEDIATE_DIR
 
 
 def run(question: str) -> dict:
-    print("=" * 60)
-    print("AGENT 1: Research Planner")
-    print("=" * 60)
 
     system = (
         "You are a research planning agent specializing in the science of science. "

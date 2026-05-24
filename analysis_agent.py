@@ -1,10 +1,8 @@
 """
 analysis_agent.py
------------------
-AGENT 2 — Data Analysis Agent
 
 Input:
-    analysis plan from Planner Agent
+    analysis from Planner Agent
 
 Output:
     statistical results + LLM-written findings
@@ -15,9 +13,6 @@ from shared import llm, df, INTERMEDIATE_DIR
 
 
 def run(plan: dict) -> dict:
-    print("=" * 60)
-    print("AGENT 2: Data Analysis")
-    print("=" * 60)
 
     work = df[df["team_size"].between(1, 10)].copy()
 

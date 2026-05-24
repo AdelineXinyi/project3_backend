@@ -6,7 +6,6 @@ AGENT 4 — Scientific Writing Agent
 Responsibilities:
 - compose paper-style report text
 - assemble DOCX
-- convert DOCX to PDF
 """
 
 import subprocess
@@ -17,6 +16,29 @@ from docx.shared import Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from shared import llm, OUT_DIR, FINAL_DIR, INTERMEDIATE_DIR
 
+def _section_to_text(value) -> str:
+    """Convert LLM section output into clean previewable text."""
+    if isinstance(value, str):
+        return value.strip()
+
+    if isinstance(value, dict):
+        parts = []
+        for k, v in value.items():
+            label = k.replace("_", " ").capitalize()
+            if isinstance(v, dict):
+                sub = "; ".join(
+                    f"{sk.replace('_', ' ')}: {sv}"
+                    for sk, sv in v.items()
+                )
+                parts.append(f"{label}: {sub}.")
+            else:
+                parts.append(f"{label}: {v}.")
+        return " ".join(parts)
+
+    if isinstance(value, list):
+        return " ".join(str(x) for x in value)
+
+    return str(value)
 
 def compose_report_text(
     question: str,
@@ -61,6 +83,15 @@ def compose_report_text(
             if cleaned.startswith("json"):
                 cleaned = cleaned[4:]
         sections = json.loads(cleaned)
+
+        sections = {
+            "abstract": _section_to_text(sections.get("abstract", "")),
+            "introduction": _section_to_text(sections.get("introduction", "")),
+            "data_methods": _section_to_text(sections.get("data_methods", "")),
+            "results": _section_to_text(sections.get("results", results["findings"])),
+            "discussion": _section_to_text(sections.get("discussion", "")),
+            "conclusion": _section_to_text(sections.get("conclusion", "")),
+        }
     except Exception:
         sections = {
             "abstract": (
@@ -99,36 +130,8 @@ def report_to_plain_text(sections: dict) -> str:
     )
 
 
-def _convert_docx_to_pdf(docx_path: str) -> str | None:
-    docx_file = Path(docx_path)
-    pdf_path = str(docx_file.with_suffix(".pdf"))
 
-    try:
-        subprocess.run(
-            [
-                "libreoffice",
-                "--headless",
-                "--convert-to",
-                "pdf",
-                "--outdir",
-                str(docx_file.parent),
-                docx_path,
-            ],
-            check=True,
-            capture_output=True,
-        )
-        return pdf_path
-    except Exception:
-        try:
-            from docx2pdf import convert
-            convert(docx_path, pdf_path)
-            return pdf_path
-        except Exception as e:
-            print(f"  PDF conversion skipped: {e}")
-            return None
-
-
-def write_docx_pdf(
+def write_docx(
     question: str,
     plan: dict,
     results: dict,
@@ -136,7 +139,7 @@ def write_docx_pdf(
     sections: dict,
     suffix: str = "final",
 ) -> dict:
-    """Assemble DOCX and PDF from report sections."""
+    """Assemble DOCX from report sections."""
 
     doc = Document()
 
@@ -206,22 +209,16 @@ def write_docx_pdf(
     doc.save(docx_path)
     txt_path.write_text(report_to_plain_text(sections), encoding="utf-8")
 
-    pdf_path = _convert_docx_to_pdf(str(docx_path))
-
     return {
         "docx": str(docx_path),
-        "pdf": pdf_path,
         "txt": str(txt_path),
     }
 
 
 def run(question: str, plan: dict, results: dict, fig_paths: list) -> dict:
-    print("=" * 60)
-    print("AGENT 4: Scientific Writing")
-    print("=" * 60)
 
     sections = compose_report_text(question, plan, results)
-    outputs = write_docx_pdf(
+    outputs = write_docx(
         question=question,
         plan=plan,
         results=results,
@@ -231,6 +228,5 @@ def run(question: str, plan: dict, results: dict, fig_paths: list) -> dict:
     )
 
     print(f"  DOCX: {outputs['docx']}")
-    print(f"  PDF:  {outputs['pdf']}\n")
 
     return outputs

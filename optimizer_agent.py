@@ -1,10 +1,6 @@
 """
 optimizer_agent.py
-------------------
-AGENT 6 — GRPO-Inspired Optimizer Agent
-
-This is not model-weight training. Instead, it implements inference-time
-GRPO-style optimization:
+inference-time GRPO-style optimization:
 
 1. Generate a group of candidate reports.
 2. Score each report with a Reviewer Agent reward model.
@@ -18,7 +14,7 @@ import json
 import statistics
 
 from shared import FINAL_DIR, INTERMEDIATE_DIR
-from writer_agent import compose_report_text, write_docx_pdf, report_to_plain_text
+from writer_agent import compose_report_text, write_docx, report_to_plain_text
 from reviewer_agent import run as review_report
 
 
@@ -30,9 +26,6 @@ def run(
     num_candidates: int = 3,
     num_rounds: int = 2,
 ) -> dict:
-    print("=" * 60)
-    print("AGENT 6: GRPO-Style Optimizer")
-    print("=" * 60)
 
     all_records = []
     best_record = None
@@ -114,7 +107,7 @@ def run(
     print(f"    {best_record['candidate_id']}")
     print(f"    reward = {best_record['reward']:.4f}")
 
-    output_files = write_docx_pdf(
+    output_files = write_docx(
         question=question,
         plan=plan,
         results=results,
@@ -146,6 +139,6 @@ def run(
 
     print(f"  Saved optimization summary: {summary_path}")
     print(f"  Final DOCX: {output_files['docx']}")
-    print(f"  Final PDF:  {output_files['pdf']}\n")
+    
 
     return summary

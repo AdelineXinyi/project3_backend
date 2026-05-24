@@ -1,7 +1,5 @@
 """
 reviewer_agent.py
------------------
-AGENT 5 — Reviewer / Reward Model Agent
 
 Scores candidate reports using an LLM-as-a-judge reward function.
 """

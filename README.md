@@ -24,6 +24,8 @@ The resulting dataset is saved as:
 
 data/papers_disruption.csv
 
-This preprocessing step reproduces the key variables used in
-Wu et al. (2019), especially the relationship between team size
-and disruption score.
+# backend
+uvicorn app:app --reload --port 8000
+
+# frontend
+python -m http.server 5500
