@@ -10,7 +10,7 @@ Responsibilities:
 
 import subprocess
 from pathlib import Path
-
+import json
 from docx import Document
 from docx.shared import Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -75,7 +75,6 @@ def compose_report_text(
 
     raw = llm(system, user, temperature=temperature)
 
-    import json
     try:
         cleaned = raw.strip()
         if cleaned.startswith("```"):

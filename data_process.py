@@ -14,13 +14,11 @@ OUT_DIR.mkdir(exist_ok=True)
 REPO = "hf://datasets/Northwestern-CSSI/sciscinet-v2"
 OUT_FILE = OUT_DIR / "papers_disruption.csv"
 
-# Setting up HuggingFace auth 
 token = subprocess.check_output(["hf", "auth", "token"], text=True).strip()
 con = duckdb.connect()
 con.execute("INSTALL httpfs; LOAD httpfs;")
 con.execute(f"CREATE SECRET hf_secret (TYPE HUGGINGFACE, TOKEN '{token}')")
 
-# Stream & filter directly to disk 
 con.execute(f"""
     COPY (
         SELECT

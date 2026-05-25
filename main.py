@@ -35,7 +35,7 @@ def get_args():
     parser.add_argument(
         "--no-optimization",
         action="store_true",
-        help="Run only the base four-agent pipeline without GRPO-style optimization."
+        help="Run only the base four-agent pipeline without optimization."
     )
 
     parser.add_argument(
@@ -76,7 +76,7 @@ def main():
 
     if args.no_optimization:
         print("=" * 60)
-        print("PIPELINE COMPLETE WITHOUT OPTIMIZATION")
+        print("Pipeline Complete")
         print("=" * 60)
         print(f"Base DOCX: {base_outputs['docx']}")
         return
@@ -91,7 +91,7 @@ def main():
     )
 
     print("=" * 60)
-    print("PIPELINE COMPLETE WITH GRPO-STYLE OPTIMIZATION")
+    print("Pipeline Complete With RL")
     print("=" * 60)
     print(f"Best reward: {opt_summary['best_reward']}")
     print(f"Final DOCX:  {opt_summary['output_files']['docx']}")
