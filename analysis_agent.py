@@ -14,7 +14,8 @@ from shared import llm, df, INTERMEDIATE_DIR
 
 def run(plan: dict) -> dict:
 
-    work = df[df["team_size"].between(1, 10)].copy()
+    cap = int(df["team_size"].quantile(0.95))
+    work = df[df["team_size"].between(1, cap)].copy()
 
     by_size = (
         work

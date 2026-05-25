@@ -24,6 +24,13 @@ The resulting dataset is saved as:
 
 data/papers_disruption.csv
 
+# env
+conda activate scisci
+cd project3_backend
+
+conda activate scisci
+cd project3_frontend
+
 # backend
 uvicorn app:app --reload --port 8000
 

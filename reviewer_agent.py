@@ -46,7 +46,7 @@ def run(
 
     user = (
         f"Research question:\n{question}\n\n"
-        f"Known computed findings:\n{results['findings']}\n\n"
+        f"Ground truth statistics:\n{results['by_size'].to_string(index=False)}\n\n"  
         f"Pearson r team_size vs disruption: {results['corr']:.5f}\n\n"
         f"Candidate report:\n{report_text[:8000]}"
     )
